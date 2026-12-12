@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cloud Study</title>
+  <meta name="description" content="Study for a Google Cloud certification around your shifts: topics, spaced reviews on days off, practice scores.">
+  <meta name="theme-color" content="#11131f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/plan"><img src="icons/icon.svg" alt="" width="28" height="28"> Cloud Study</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/plan"><span aria-hidden="true">&#x1F4C5;</span><span>Plan</span></a>
+      <a href="#/topics"><span aria-hidden="true">&#x1F4DA;</span><span>Topics</span></a>
+      <a href="#/progress"><span aria-hidden="true">&#x1F4CA;</span><span>Progress</span></a>
+      <a href="#/settings"><span aria-hidden="true">&#x2699;&#xFE0F;</span><span>Settings</span></a>
+    </nav>
+  </header>
+  <p class="demo-banner">Demo with sample data. Nothing you change is saved. <a href="./">Open your own</a></p>
+  <main id="app" tabindex="-1">
+    <noscript>Cloud Study needs JavaScript.</noscript>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
