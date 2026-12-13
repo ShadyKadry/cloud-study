@@ -165,3 +165,9 @@ body.demo .demo-banner { display: block; }
 .flashcard .buttons { justify-content: center; }
 .flash-term { font-size: 1.4rem; margin: 0.5rem 0 1rem; }
 .flash-def { font-size: 1.05rem; line-height: 1.5; max-width: 34rem; margin: 0 auto 1rem; }
+
+/* Home button: back to the page with all the apps (shadykadry.github.io) */
+.brand-wrap { display: flex; align-items: center; gap: 0.6rem; }
+.home-link { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--muted);
+  border: 1px solid var(--border); background: var(--surface-2); }
+.home-link:hover, .home-link:focus-visible { color: var(--text); border-color: var(--accent); }
