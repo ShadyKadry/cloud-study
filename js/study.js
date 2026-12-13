@@ -56,8 +56,92 @@ export const ACE_TOPICS = {
   ],
 };
 
-export function defaultTopics(makeId) {
-  return Object.entries(ACE_TOPICS).flatMap(([domain, names]) =>
+/**
+ * ITIL Foundation (Version 5), from PeopleCert's syllabus v5.0 (February 2026):
+ * one topic per syllabus topic, grouped by category with its exam weight.
+ * 40 questions, 60 minutes, closed book, pass mark 26/40 (65%).
+ */
+export const ITIL5_TOPICS = {
+  '1. Key terms and definitions (30%)': [
+    'Product and service management: product, service, utility, warranty',
+    'Experience, strategy and transformation terms',
+    'Service offerings and service interactions',
+    'Value co-creation: value, outcome, output, cost, risk',
+    'Service relationships: provider, consumer, vendor, roles, SLA',
+  ],
+  '2. Four dimensions (10%)': [
+    'The four dimensions and the holistic approach',
+    'External factors (PESTLE) and each dimension explained',
+  ],
+  '3. Product and service lifecycle (10%)': [
+    'Lifecycle overview: iterative, not linear',
+    'Purpose of discover, design, acquire, build',
+    'Purpose of transition, operate, deliver, support',
+  ],
+  '4. ITIL Value System (40%)': [
+    'Value system components and purpose',
+    'The seven guiding principles and how they interact',
+    'Governance',
+    'Value chain terms: incident, event, release, CI/CD, SRE',
+    'Problem, error, known error; service request; operating model',
+    'Management practices, practice groups and Practice Guides',
+    'Continual improvement model: the steps',
+  ],
+  '5. Value streams (5%)': [
+    'Core vs enabling value streams, complexity thinking',
+    'Value stream mapping and management',
+  ],
+  '6. ITIL and AI (2.5%)': [
+    'AI terms: AI maturity, GenAI, agentic AI',
+    'AI across the lifecycle; AI governance and capability model',
+  ],
+  '7. ITIL and other frameworks (2.5%)': [
+    'ITIL with DevOps and PRINCE2',
+  ],
+};
+
+/**
+ * The exams the app knows. readyScore: the practice score to reach twice
+ * before booking (a margin over the real pass mark).
+ */
+export const EXAMS = {
+  ace: { name: 'Associate Cloud Engineer', short: 'Google Cloud ACE', targetHours: 60, readyScore: 80, topics: ACE_TOPICS,
+    source: 'Google’s Associate Cloud Engineer exam guide' },
+  itil5: { name: 'ITIL Foundation (Version 5)', short: 'ITIL 5 Foundation', targetHours: 20, readyScore: 75, topics: ITIL5_TOPICS,
+    source: 'PeopleCert’s ITIL Foundation (Version 5) syllabus v5.0, Feb 2026 (pass mark 65%)' },
+};
+export const examOf = (settings) => EXAMS[settings?.examId] ?? EXAMS.ace;
+
+/** The fields that belong to one exam; switching exams swaps these. */
+const EXAM_FIELDS = ['topics', 'sessions', 'practice'];
+const EXAM_SETTINGS = ['examName', 'examDate', 'targetHours'];
+
+/**
+ * Switches the active exam, keeping the other one's topics, sessions,
+ * practice scores, date and target on the shelf for when you switch back.
+ */
+export function switchExam(state, examId, makeId) {
+  const current = state.settings.examId || 'ace';
+  if (current === examId || !EXAMS[examId]) return false;
+  state.shelf ||= {};
+  state.shelf[current] = {
+    ...Object.fromEntries(EXAM_FIELDS.map((k) => [k, state[k]])),
+    ...Object.fromEntries(EXAM_SETTINGS.map((k) => [k, state.settings[k]])),
+  };
+  const exam = EXAMS[examId];
+  const next = state.shelf[examId] ?? {
+    topics: defaultTopics(makeId, examId), sessions: [], practice: [],
+    examName: exam.name, examDate: '', targetHours: exam.targetHours,
+  };
+  delete state.shelf[examId];
+  for (const k of EXAM_FIELDS) state[k] = next[k];
+  for (const k of EXAM_SETTINGS) state.settings[k] = next[k];
+  state.settings.examId = examId;
+  return true;
+}
+
+export function defaultTopics(makeId, examId = 'ace') {
+  return Object.entries((EXAMS[examId] ?? EXAMS.ace).topics).flatMap(([domain, names]) =>
     names.map((name) => ({ id: makeId(), domain, name, confidence: null, reviews: 0, lastStudied: null, reviewDue: null })));
 }
 
@@ -175,12 +259,12 @@ export function examPlan(settings, sessions, today, isOff = null) {
  * A plain "are you ready?" check, not a prediction. Google doesn't publish the
  * pass mark; scoring 80%+ on practice exams is a common rule of thumb.
  */
-export function readiness(topics, practice) {
+export function readiness(topics, practice, minScore = 80) {
   const domains = domainProgress(topics);
   const weakDomains = domains.filter((d) => d.total && d.confident / d.total < 0.7).map((d) => d.domain);
   const recent = [...practice].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2);
-  const practiceOk = recent.length === 2 && recent.every((p) => p.score >= 80);
-  return { weakDomains, practiceOk, recent, ready: weakDomains.length === 0 && practiceOk };
+  const practiceOk = recent.length === 2 && recent.every((p) => p.score >= minScore);
+  return { weakDomains, practiceOk, recent, minScore, ready: weakDomains.length === 0 && practiceOk };
 }
 
 /**

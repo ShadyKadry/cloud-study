@@ -1,10 +1,15 @@
-# Cloud Study
+# Exam Study
 
-A study tracker for a Google Cloud certification that fits around shift work. It tells you what to review today, schedules reviews on your days off, and shows whether you're ready to book the exam.
+(Repo name: cloud-study.) A study tracker for certification exams that fits around shift work. It tells you what to review today, schedules reviews on your days off, and shows whether you're ready to book the exam.
 
 **Live app:** https://shadykadry.github.io/cloud-study/ · **[Try it with sample data](https://shadykadry.github.io/cloud-study/?demo)**
 
-Comes loaded with the topics of the **Associate Cloud Engineer** exam, grouped by the sections of Google's exam guide. Edit, add or delete topics to match the current guide or a different exam. Not affiliated with Google.
+Comes with two exams; switch in Settings, and each keeps its own topics, hours, practice scores and date:
+
+- **Google Cloud Associate Cloud Engineer**, grouped by the sections of Google's exam guide.
+- **ITIL Foundation (Version 5)**, one topic per topic of PeopleCert's syllabus v5.0 (February 2026), grouped by its 7 categories with their exam weights. 40 questions, 60 minutes, closed book, pass mark 65%.
+
+Edit, add or delete topics to match the current guide. Not affiliated with Google, PeopleCert or AXELOS. ITIL® is a registered trademark of PeopleCert.
 
 ## What it does
 

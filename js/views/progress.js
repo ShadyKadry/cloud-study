@@ -2,7 +2,7 @@
 
 import { esc, onAction, onForm } from '../ui.js';
 import { uid } from '../store.js';
-import { weeklyMinutes, readiness, totalMinutes } from '../study.js';
+import { weeklyMinutes, readiness, totalMinutes, examOf } from '../study.js';
 import { fmtDate } from '../dates.js';
 import { columns, stat, hours } from '../components.js';
 
@@ -10,7 +10,7 @@ export function render(root, ctx) {
   const { state } = ctx;
   const today = ctx.today();
   const weeks = weeklyMinutes(state.sessions, today, 8);
-  const r = readiness(state.topics, state.practice);
+  const r = readiness(state.topics, state.practice, examOf(state.settings).readyScore);
   const tests = [...state.practice].sort((a, b) => a.date.localeCompare(b.date));
   const byTopic = new Map(state.topics.map((t) => [t.id, t]));
   const perDomain = new Map();
@@ -31,7 +31,7 @@ export function render(root, ctx) {
       <h2>${r.ready ? 'Looks ready to book' : 'Not ready yet'}</h2>
       <ul class="small">
         <li>${r.weakDomains.length ? `Under 70% OK or Solid in: ${r.weakDomains.map(esc).join(', ')}` : 'Every section is at least 70% OK or Solid ✓'}</li>
-        <li>${r.practiceOk ? 'Last two practice tests 80% or more ✓' : `Last two practice tests: ${r.recent.length ? r.recent.map((p) => `${p.score}%`).join(', ') : 'none yet'} (aim for 80%+ twice)`}</li>
+        <li>${r.practiceOk ? `Last two practice tests ${r.minScore}% or more ✓` : `Last two practice tests: ${r.recent.length ? r.recent.map((p) => `${p.score}%`).join(', ') : 'none yet'} (aim for ${r.minScore}%+ twice)`}</li>
       </ul>
       <p class="muted small">A rule of thumb, not a prediction. Google doesn't publish the pass mark.</p>
     </section>

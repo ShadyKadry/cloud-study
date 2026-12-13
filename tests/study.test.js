@@ -112,3 +112,42 @@ test('default topics and backups', () => {
   assert.equal(importJSON(exportJSON(st)).topics.length, 27);
   assert.throws(() => migrate({ version: 2 }), /Not a Cloud Study backup/);
 });
+
+test('ITIL 5 topics follow the syllabus categories and weights', async () => {
+  const { ITIL5_TOPICS, EXAMS } = await import('../js/study.js');
+  const cats = Object.keys(ITIL5_TOPICS);
+  assert.equal(cats.length, 7);
+  const weights = cats.map((c) => Number(c.match(/\(([\d.]+)%\)/)[1]));
+  assert.equal(weights.reduce((a, b) => a + b, 0), 100);
+  assert.equal(EXAMS.itil5.readyScore, 75);
+});
+
+test('switching exams shelves one exam and restores it later', async () => {
+  const { switchExam } = await import('../js/study.js');
+  const { defaultState } = await import('../js/store.js');
+  let n = 0;
+  const s = defaultState();
+  s.sessions.push({ id: 'x', date: '2027-01-04', minutes: 30 });
+  s.settings.examDate = '2027-03-01';
+  assert.equal(switchExam(s, 'itil5', () => `id${n++}`), true);
+  assert.equal(s.settings.examId, 'itil5');
+  assert.equal(s.settings.examName, 'ITIL Foundation (Version 5)');
+  assert.equal(s.settings.examDate, '');
+  assert.equal(s.settings.targetHours, 20);
+  assert.equal(s.sessions.length, 0);
+  assert.ok(s.topics.some((t) => t.domain.startsWith('4. ITIL Value System')));
+  s.practice.push({ id: 'p', date: '2027-01-05', score: 70 });
+  switchExam(s, 'ace', () => `id${n++}`);
+  assert.equal(s.settings.examDate, '2027-03-01');
+  assert.equal(s.sessions.length, 1);
+  assert.equal(s.practice.length, 0);
+  switchExam(s, 'itil5', () => `id${n++}`);
+  assert.equal(s.practice[0].score, 70);
+  assert.equal(switchExam(s, 'itil5', () => 'z'), false);
+});
+
+test('readiness uses the exam\'s practice target', () => {
+  const practice = [{ date: '2027-01-01', score: 76 }, { date: '2027-01-02', score: 78 }];
+  assert.equal(readiness([{ domain: 'A', confidence: 2 }], practice, 75).ready, true);
+  assert.equal(readiness([{ domain: 'A', confidence: 2 }], practice).ready, false);
+});
