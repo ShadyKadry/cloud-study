@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (2026-12-13)
+
+### Added
+- **Cards**: flashcards for the ITIL 5 key terms (30% of the exam): 88 cards covering the terms the syllabus asks you to define, in plain words written for this app (not the official glossary text). Add your own cards for any exam. Leitner boxes with due dates on your days off; up to 10 new cards a day. Cards belong to their exam, like topics.
+- **Sync through Shift Rhythm**: when Shift Rhythm’s sync is on in the same browser, study data syncs in the same secret, passphrase-encrypted gist as `exam-study.json`, so it is on all your devices and in the home server’s nightly backup. Nothing to set up. ([#2](https://github.com/ShadyKadry/cloud-study/issues/2), [#3](https://github.com/ShadyKadry/cloud-study/issues/3))
+
 ## 1.1.0 (2026-12-13)
 
 ### Added

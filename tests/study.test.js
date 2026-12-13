@@ -110,7 +110,7 @@ test('default topics and backups', () => {
   assert.equal(new Set(topics.map((t) => t.domain)).size, 4);
   const st = defaultState();
   assert.equal(importJSON(exportJSON(st)).topics.length, 27);
-  assert.throws(() => migrate({ version: 2 }), /Not a Cloud Study backup/);
+  assert.throws(() => migrate({ version: 2 }), /Not an? (Cloud|Exam) Study backup/);
 });
 
 test('ITIL 5 topics follow the syllabus categories and weights', async () => {

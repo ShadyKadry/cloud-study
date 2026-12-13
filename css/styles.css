@@ -159,3 +159,9 @@ body.demo .demo-banner { display: block; }
 .day-due { min-height: 1.1em; font-weight: 700; color: var(--accent); }
 @media (max-width: 520px) { .days { grid-template-columns: repeat(7, 1fr); row-gap: 4px; } }
 .day-unknown { background: transparent; border: 1px dashed var(--border); }
+
+/* Flashcards */
+.flashcard { text-align: center; padding: 1.5rem 1rem; }
+.flashcard .buttons { justify-content: center; }
+.flash-term { font-size: 1.4rem; margin: 0.5rem 0 1rem; }
+.flash-def { font-size: 1.05rem; line-height: 1.5; max-width: 34rem; margin: 0 auto 1rem; }

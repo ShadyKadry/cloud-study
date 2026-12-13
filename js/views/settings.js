@@ -4,6 +4,18 @@ import { download, esc, onAction, onForm, toast } from '../ui.js';
 import { defaultState, exportJSON, importJSON, uid } from '../store.js';
 import { defaultTopics, EXAMS, examOf, switchExam } from '../study.js';
 
+function syncCard(ctx) {
+  const s = ctx.syncStatus();
+  const when = s.lastOk ? new Date(s.lastOk).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : null;
+  return `<section class="card${s.error ? ' card-warn' : ''}">
+      <h2>Sync and backup</h2>
+      ${s.on ? `<p class="small">On, using Shift Rhythm's sync on this device: your study data goes into the same secret gist (encrypted with the same passphrase, if you set one) and syncs to your other devices. ${when ? `Last synced ${when}.` : ''}</p>
+        ${s.error ? `<p class="small"><strong>Problem:</strong> ${esc(s.error)}</p>` : ''}
+        <div class="buttons"><button class="btn" data-action="sync-now"${s.busy ? ' disabled' : ''}>Sync now</button></div>`
+      : `<p class="small">Off. Exam Study syncs through Shift Rhythm: set up sync in <a href="../shift-rhythm/#/settings">Shift Rhythm → Settings → Sync</a> in this browser, then come back. Nothing to enter here.</p>`}
+    </section>`;
+}
+
 export function render(root, ctx) {
   const { state } = ctx;
   const st = state.settings;
@@ -37,9 +49,10 @@ export function render(root, ctx) {
       </form>
     </section>
 
+    ${syncCard(ctx)}
     <section class="card">
       <h2>Your data</h2>
-      <p class="small">Everything stays in this browser. There's no account and nothing is sent anywhere.</p>
+      <p class="small">Everything is saved in this browser. With sync on (above), a copy also goes to your encrypted sync gist and from there to your home server's nightly backup.</p>
       <div class="buttons">
         <button class="btn" data-action="export">Export backup</button>
         <label class="btn">Import backup<input type="file" accept="application/json,.json" data-import hidden></label>
@@ -51,7 +64,7 @@ export function render(root, ctx) {
 
     <section class="card">
       <h2>About</h2>
-      <p class="small">Exam Study v1.1. Topic lists: ACE follows the sections of Google's Associate Cloud Engineer exam guide
+      <p class="small">Exam Study v1.2. Topic lists: ACE follows the sections of Google's Associate Cloud Engineer exam guide
         (<a href="https://cloud.google.com/learn/certification/cloud-engineer">official guide</a>); ITIL 5 follows PeopleCert's ITIL Foundation (Version 5)
         syllabus v5.0 (February 2026), one topic per syllabus topic. Check the current versions and edit topics to match.
         Not affiliated with Google, PeopleCert or AXELOS. ITIL® is a registered trademark of PeopleCert. Made to go with <a href="https://shadykadry.github.io/shift-rhythm/">Shift Rhythm</a>.
@@ -65,6 +78,7 @@ export function render(root, ctx) {
     }, 'Saved'),
   });
   onAction(root, {
+    'sync-now'() { ctx.syncNow(); },
     export: () => download(`cloud-study-backup-${ctx.today()}.json`, exportJSON(state)),
     'reset-topics': () => {
       if (confirm(`Replace your topics with the default ${examOf(st).name} list? Your ratings and review dates are lost; logged hours and practice scores stay.`)) {
