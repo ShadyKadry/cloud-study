@@ -12,6 +12,7 @@ export function defaultState() {
   return {
     version: SCHEMA_VERSION,
     settings: {
+      examId: 'ace',         // which exam the topics, sessions and scores belong to
       examName: 'Associate Cloud Engineer',
       examDate: '',          // "YYYY-MM-DD", empty until you book it
       targetHours: 60,
@@ -21,6 +22,7 @@ export function defaultState() {
     topics: defaultTopics(uid), // { id, domain, name, confidence, reviews, solidStreak, lastStudied, reviewDue }
     sessions: [],               // { id, date, topicId, minutes, note }
     practice: [],               // { id, date, score (0-100), source }
+    shelf: {},                  // the other exams' data, by exam id (see switchExam)
   };
 }
 

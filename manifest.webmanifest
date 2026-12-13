@@ -1,7 +1,7 @@
 {
-  "name": "Cloud Study",
-  "short_name": "Cloud Study",
-  "description": "Study for a Google Cloud certification around your shifts.",
+  "name": "Exam Study",
+  "short_name": "Exam Study",
+  "description": "Study for certification exams (Google Cloud ACE, ITIL 5 Foundation) around your shifts.",
   "start_url": "./#/plan",
   "scope": "./",
   "display": "standalone",

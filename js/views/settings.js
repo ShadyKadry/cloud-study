@@ -2,7 +2,7 @@
 
 import { download, esc, onAction, onForm, toast } from '../ui.js';
 import { defaultState, exportJSON, importJSON, uid } from '../store.js';
-import { defaultTopics } from '../study.js';
+import { defaultTopics, EXAMS, examOf, switchExam } from '../study.js';
 
 export function render(root, ctx) {
   const { state } = ctx;
@@ -11,6 +11,13 @@ export function render(root, ctx) {
 
   root.innerHTML = `
     <h1>Settings</h1>
+    <section class="card">
+      <h2>Studying for</h2>
+      <div class="buttons">
+        ${Object.entries(EXAMS).map(([id, e]) => `<button class="btn${(st.examId || 'ace') === id ? ' btn-primary' : ''}" data-action="switch-exam" data-exam="${id}" aria-pressed="${(st.examId || 'ace') === id}">${esc(e.short)}</button>`).join('')}
+      </div>
+      <p class="muted small">Each exam keeps its own topics, study time, practice scores and date. Switching back brings them back.</p>
+    </section>
     <section class="card">
       <h2>Exam</h2>
       <form class="form" data-form="exam">
@@ -36,7 +43,7 @@ export function render(root, ctx) {
       <div class="buttons">
         <button class="btn" data-action="export">Export backup</button>
         <label class="btn">Import backup<input type="file" accept="application/json,.json" data-import hidden></label>
-        <button class="btn" data-action="reset-topics">Reset topics to the ACE list</button>
+        <button class="btn" data-action="reset-topics">Reset topics to the default list</button>
         <button class="btn btn-danger" data-action="reset">Delete everything</button>
       </div>
       ${ctx.demo ? '<p class="small muted">Demo mode: changes here aren\'t saved.</p>' : ''}
@@ -44,24 +51,29 @@ export function render(root, ctx) {
 
     <section class="card">
       <h2>About</h2>
-      <p class="small">Cloud Study v1.0. The topic list follows the sections of Google's Associate Cloud Engineer exam guide; check the
-        <a href="https://cloud.google.com/learn/certification/cloud-engineer">official guide</a> for the current version and edit topics to match.
-        Not affiliated with Google. Made to go with <a href="https://shadykadry.github.io/shift-rhythm/">Shift Rhythm</a>.
+      <p class="small">Exam Study v1.1. Topic lists: ACE follows the sections of Google's Associate Cloud Engineer exam guide
+        (<a href="https://cloud.google.com/learn/certification/cloud-engineer">official guide</a>); ITIL 5 follows PeopleCert's ITIL Foundation (Version 5)
+        syllabus v5.0 (February 2026), one topic per syllabus topic. Check the current versions and edit topics to match.
+        Not affiliated with Google, PeopleCert or AXELOS. ITIL® is a registered trademark of PeopleCert. Made to go with <a href="https://shadykadry.github.io/shift-rhythm/">Shift Rhythm</a>.
         <a href="https://github.com/ShadyKadry/cloud-study">Source on GitHub</a> (MIT).</p>
     </section>
   `;
 
   onForm(root, {
     exam: (v) => ctx.update((s) => {
-      Object.assign(s.settings, { examName: v.examName, examDate: v.examDate, targetHours: v.targetHours || 60, useRoster: v.useRoster, theme: v.theme });
+      Object.assign(s.settings, { examName: v.examName, examDate: v.examDate, targetHours: v.targetHours || examOf(s.settings).targetHours, useRoster: v.useRoster, theme: v.theme });
     }, 'Saved'),
   });
   onAction(root, {
     export: () => download(`cloud-study-backup-${ctx.today()}.json`, exportJSON(state)),
     'reset-topics': () => {
-      if (confirm('Replace your topics with the default Associate Cloud Engineer list? Your ratings and review dates are lost; logged hours and practice scores stay.')) {
-        ctx.update((s) => { s.topics = defaultTopics(uid); }, 'Topics reset');
+      if (confirm(`Replace your topics with the default ${examOf(st).name} list? Your ratings and review dates are lost; logged hours and practice scores stay.`)) {
+        ctx.update((s) => { s.topics = defaultTopics(uid, s.settings.examId || 'ace'); }, 'Topics reset');
       }
+    },
+    'switch-exam': (el) => {
+      const id = el.dataset.exam;
+      ctx.update((s) => { switchExam(s, id, uid); }, `Now studying for ${EXAMS[id].short}`);
     },
     reset: () => {
       if (confirm('Delete all topics, study time and practice scores on this device? Export a backup first if you might want them.')) {

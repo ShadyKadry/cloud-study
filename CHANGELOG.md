@@ -1,4 +1,13 @@
 # Changelog
 
+## 1.1.0 (2026-12-13)
+
+### Added
+- **ITIL Foundation (Version 5)** as a second exam, with one topic per syllabus topic from PeopleCert's syllabus v5.0 (February 2026), grouped by the 7 exam categories with their weights (Value System 40%, key terms 30%, …). Ready-to-book check aims for 75% on practice tests (pass mark is 65%); target 20 study hours.
+- **Switch exams** in Settings → Studying for. Each exam keeps its own topics, study time, practice scores, date and target; switching back restores them.
+
+### Changed
+- Renamed to **Exam Study** (same address).
+
 ## 1.0.0 (2026-12-12)
 - First release: Associate Cloud Engineer topics, Lost/Shaky/OK/Solid ratings with spaced reviews, reviews moved to days off using Shift Rhythm's roster, exam countdown with hours per day off, study time log, hours per week, practice test scores, "ready to book?" check, JSON backup, dark/light theme, offline PWA, `?demo` sample data.
