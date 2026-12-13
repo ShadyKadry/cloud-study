@@ -22,6 +22,9 @@ export function defaultState() {
     topics: defaultTopics(uid), // { id, domain, name, confidence, reviews, solidStreak, lastStudied, reviewDue }
     sessions: [],               // { id, date, topicId, minutes, note }
     practice: [],               // { id, date, score (0-100), source }
+    cards: {},                  // flashcard progress by card id: { box, due, seen, first }
+    myCards: [],                // your own flashcards: { id, term, def }
+    updatedAt: 0,               // ms timestamp of the last change, for sync
     shelf: {},                  // the other exams' data, by exam id (see switchExam)
   };
 }
@@ -29,7 +32,7 @@ export function defaultState() {
 /** Validates an imported or stored document and fills in missing fields. */
 export function migrate(doc) {
   if (!doc || typeof doc !== 'object' || doc.version !== SCHEMA_VERSION) {
-    throw new Error('Not a Cloud Study backup (unknown version).');
+    throw new Error('Not an Exam Study backup (unknown version).');
   }
   const base = defaultState();
   const merged = { ...base, ...doc, settings: { ...base.settings, ...doc.settings } };

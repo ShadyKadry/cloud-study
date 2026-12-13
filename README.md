@@ -17,8 +17,9 @@ Edit, add or delete topics to match the current guide. Not affiliated with Googl
 |--------|--------------|
 | **Plan** | Days to the exam, days off before it, and how many hours each day off needs to reach your target. Topics due for review today, a few new topics to start, a form to log study time, and the next 14 days with your shifts and reviews due on each. |
 | **Topics** | Every topic by exam section, with how well you know it (Lost / Shaky / OK / Solid), when it's next due, and progress per section. |
+| **Cards** | Flashcards: the ITIL 5 key terms (plain-words definitions written for this app, 88 cards) plus any you add yourself. Show the answer, then *Got it* or *Not yet*. Simple Leitner boxes (1, 3, 7, 14, 30 days), due dates moved to your days off, up to 10 new cards a day. |
 | **Progress** | Hours per week, time per section, practice test scores, and a plain "ready to book?" check. |
-| **Settings** | Exam name and date, target hours, using your roster, theme, backup and restore. |
+| **Settings** | Which exam, exam name and date, target hours, using your roster, sync status, theme, backup and restore. |
 
 ### How reviews are scheduled
 
@@ -53,7 +54,9 @@ Open the live app in Chrome on Android → menu → **Add to Home screen**. It w
 
 ## Your data
 
-Stored only in your browser (`localStorage`). No account, no server, no tracking. **Settings → Export backup** saves everything as JSON; **Import backup** restores it.
+Stored in your browser (`localStorage`). No account and no tracking. **Settings → Export backup** saves everything as JSON; **Import backup** restores it.
+
+**Sync (optional, nothing to set up here):** if [Shift Rhythm](https://github.com/ShadyKadry/shift-rhythm)’s sync is on in the same browser, Exam Study uses the same secret GitHub gist, token and passphrase (the apps share the site, so they share that setting). Your study data goes into its own file, `exam-study.json`, encrypted the same way, and syncs on start, when you come back to the app, and a few seconds after each change. Newest copy wins. A device with the wrong passphrase never uploads.
 
 ## Run it locally
 

@@ -113,7 +113,7 @@ export const EXAMS = {
 export const examOf = (settings) => EXAMS[settings?.examId] ?? EXAMS.ace;
 
 /** The fields that belong to one exam; switching exams swaps these. */
-const EXAM_FIELDS = ['topics', 'sessions', 'practice'];
+const EXAM_FIELDS = ['topics', 'sessions', 'practice', 'cards', 'myCards'];
 const EXAM_SETTINGS = ['examName', 'examDate', 'targetHours'];
 
 /**
@@ -130,11 +130,11 @@ export function switchExam(state, examId, makeId) {
   };
   const exam = EXAMS[examId];
   const next = state.shelf[examId] ?? {
-    topics: defaultTopics(makeId, examId), sessions: [], practice: [],
+    topics: defaultTopics(makeId, examId), sessions: [], practice: [], cards: {}, myCards: [],
     examName: exam.name, examDate: '', targetHours: exam.targetHours,
   };
   delete state.shelf[examId];
-  for (const k of EXAM_FIELDS) state[k] = next[k];
+  for (const k of EXAM_FIELDS) state[k] = next[k] ?? (k === 'cards' ? {} : []);
   for (const k of EXAM_SETTINGS) state.settings[k] = next[k];
   state.settings.examId = examId;
   return true;
