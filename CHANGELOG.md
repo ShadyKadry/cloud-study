@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.2 (2026-12-19)
+- Flashcards remember the day you last answered them, so Home’s daily goals tick “Study” when you do cards.
+
 ## 1.2.1 (2026-12-13)
 - **Home button** in the top bar: one tap back to [Home](https://shadykadry.github.io/), the page with all your apps.
 
