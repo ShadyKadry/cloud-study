@@ -143,5 +143,5 @@ export function answerCard(entry, gotIt, today, { isOff = null, examDate = null 
   const latest = examDate ? addDays(examDate, -1) : null;
   let due = addDays(today, wait);
   if (latest && due > latest && today < latest) due = latest;
-  return { box, due: snapToOffDay(due, isOff, 3, latest), seen: (entry?.seen ?? 0) + 1 };
+  return { box, due: snapToOffDay(due, isOff, 3, latest), seen: (entry?.seen ?? 0) + 1, last: today };
 }
