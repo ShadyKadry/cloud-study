@@ -171,3 +171,21 @@ body.demo .demo-banner { display: block; }
 .home-link { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--muted);
   border: 1px solid var(--border); background: var(--surface-2); }
 .home-link:hover, .home-link:focus-visible { color: var(--text); border-color: var(--accent); }
+
+/* Daily goal, streak, celebration */
+.today-card { border-color: color-mix(in srgb, #ff9a3c 40%, var(--border)); }
+.today-card.met { border-color: var(--ok); }
+.flame-off { filter: grayscale(1); opacity: 0.55; }
+.goal-line { font-size: 1.05rem; margin: 0.3rem 0; }
+.goal-line strong { font-size: 2rem; font-variant-numeric: tabular-nums; }
+.goal-bar { height: 10px; }
+.today-card.met .goal-bar span { background: var(--ok); }
+.risk { color: var(--warn); }
+.celebrate { position: fixed; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / 0.45); z-index: 50; }
+.celebrate[hidden] { display: none; }
+.celebrate-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem 2.2rem; text-align: center; max-width: 85vw;
+  animation: pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.celebrate-big { font-size: 3rem; font-weight: 800; line-height: 1.2; }
+.celebrate-box.milestone { border-color: #ff9a3c; box-shadow: 0 0 40px rgb(255 154 60 / 0.35); }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .celebrate-box { animation: none; } }

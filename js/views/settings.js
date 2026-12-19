@@ -37,6 +37,7 @@ export function render(root, ctx) {
           <label>Exam<input name="examName" value="${esc(st.examName)}" required></label>
           <label>Date (once booked)<input type="date" name="examDate" value="${st.examDate}"></label>
           <label>Target study hours<input type="number" name="targetHours" min="1" max="1000" value="${st.targetHours}"></label>
+          <label>Cards a day (daily goal)<input type="number" name="dailyCards" min="1" max="200" value="${st.dailyCards ?? 15}"></label>
         </div>
         <label class="check"><input type="checkbox" name="useRoster"${st.useRoster ? ' checked' : ''}> Move reviews to my days off (uses Shift Rhythm's roster)</label>
         <p class="muted small">${roster ? 'Shift Rhythm roster found on this device ✓' : st.useRoster
@@ -74,7 +75,7 @@ export function render(root, ctx) {
 
   onForm(root, {
     exam: (v) => ctx.update((s) => {
-      Object.assign(s.settings, { examName: v.examName, examDate: v.examDate, targetHours: v.targetHours || examOf(s.settings).targetHours, useRoster: v.useRoster, theme: v.theme });
+      Object.assign(s.settings, { examName: v.examName, examDate: v.examDate, targetHours: v.targetHours || examOf(s.settings).targetHours, dailyCards: Math.max(1, v.dailyCards || 15), useRoster: v.useRoster, theme: v.theme });
     }, 'Saved'),
   });
   onAction(root, {

@@ -11,6 +11,11 @@ Comes with two exams; switch in Settings, and each keeps its own topics, hours, 
 
 Edit, add or delete topics to match the current guide. Not affiliated with Google, PeopleCert or AXELOS. ITIL® is a registered trademark of PeopleCert.
 
+## Study every day
+- **Daily card goal** (15 by default, in Settings) at the top of Cards.
+- **Study streak with freezes**: answering a card or logging a session counts; every 7 days in a row earns a freeze (hold 2). Kept when you switch exams.
+- **Keep going**: when today's cards are done but the goal isn't, practise the cards due soonest, or a few more new ones.
+
 ## What it does
 
 | Screen | What you get |
