@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 (2026-12-19)
+- **Daily card goal** (default 15, in Settings) with a progress bar at the top of Cards.
+- **Study streak** with **freezes** (one per 7 days in a row, hold 2). Answering a card or logging a session counts. Kept when you switch exams.
+- **Keep going**: when today's cards are done but the goal isn't, practise the cards due soonest.
+- Small celebrations for the first card of the day, the daily goal and streak milestones.
+
 ## 1.2.2 (2026-12-19)
 - Flashcards remember the day you last answered them, so Home’s daily goals tick “Study” when you do cards.
 

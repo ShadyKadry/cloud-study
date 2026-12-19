@@ -31,6 +31,7 @@ const ctx = {
   state,
   demo: DEMO,
   today: () => localTodayISO(),
+  render: () => render(),
   /**
    * isOff(iso) from Shift Rhythm's roster on this device (same site, read
    * only), or null if it isn't there or you turned it off.

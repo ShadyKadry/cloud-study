@@ -17,6 +17,7 @@ export function defaultState() {
       examDate: '',          // "YYYY-MM-DD", empty until you book it
       targetHours: 60,
       useRoster: true,       // move reviews to days off from Shift Rhythm
+      dailyCards: 15,        // daily goal: cards answered
       theme: 'auto',
     },
     topics: defaultTopics(uid), // { id, domain, name, confidence, reviews, solidStreak, lastStudied, reviewDue }
@@ -26,6 +27,7 @@ export function defaultState() {
     myCards: [],                // your own flashcards: { id, term, def }
     updatedAt: 0,               // ms timestamp of the last change, for sync
     shelf: {},                  // the other exams' data, by exam id (see switchExam)
+    studyLog: {},               // cards answered per day, for the daily goal and streak (see daily.js)
   };
 }
 
@@ -36,6 +38,7 @@ export function migrate(doc) {
   }
   const base = defaultState();
   const merged = { ...base, ...doc, settings: { ...base.settings, ...doc.settings } };
+  if (!merged.studyLog || typeof merged.studyLog !== 'object' || Array.isArray(merged.studyLog)) merged.studyLog = {};
   for (const key of ['topics', 'sessions', 'practice']) {
     if (!Array.isArray(merged[key])) throw new Error(`Backup field "${key}" is not a list.`);
   }

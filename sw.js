@@ -1,12 +1,12 @@
 // Offline support: network first (always fresh when online), cache as fallback.
 // Bump VERSION whenever any file below changes so phones pick up the update.
-const VERSION = 'v1.2.2';
+const VERSION = 'v1.3.0';
 const CACHE = `cloud-study-${VERSION}`;
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'js/app.js', 'js/store.js', 'js/dates.js', 'js/study.js', 'js/ui.js', 'js/components.js', 'js/demo.js',
-  'js/views/plan.js', 'js/views/topics.js', 'js/views/progress.js', 'js/views/settings.js', 'js/views/cards.js',
+  'js/views/plan.js', 'js/views/topics.js', 'js/views/progress.js', 'js/views/settings.js', 'js/views/cards.js', 'js/daily.js',
   'js/terms.js', 'js/sync.js', 'js/crypto.js',
 ];
 self.addEventListener('install', (event) => {
