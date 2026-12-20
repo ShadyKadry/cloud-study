@@ -49,8 +49,8 @@ function resultCard(state, r) {
   const byId = new Map(state.questions.map((q) => [q.id, q]));
   const topicName = new Map(state.topics.map((t) => [t.id, t.name]));
   return `<section class="card ${r.passed ? 'card-good' : 'card-warn'}">
-    <h2>${r.score}% · ${r.passed ? 'Pass' : 'Not yet'}</h2>
-    <p>${r.correct} of ${r.total} right. Pass mark ${pass}%.</p>
+    <h2>${r.score}% · ${r.passed ? (mockOf(state.settings).official === false ? 'On target' : 'Pass') : 'Not yet'}</h2>
+    <p>${r.correct} of ${r.total} right. ${mockOf(state.settings).official === false ? 'Target' : 'Pass mark'} ${pass}%.</p>
     <ul class="list compact">${r.byDomain.map((d) => `<li class="row"><span>${esc(d.domain)}</span><span>${d.correct}/${d.total}</span></li>`).join('')}</ul>
     ${r.wrong.length ? `<details><summary>Review the ${r.wrong.length} wrong answer${r.wrong.length === 1 ? '' : 's'}</summary><ol>${r.wrong.map((w) => {
       const q = byId.get(w.id) ?? w;
@@ -112,7 +112,8 @@ export function render(root, ctx) {
     <h1>Mock exam</h1>
     ${lastResult ? resultCard(state, lastResult) : ''}
     <section class="card">
-      <h2>${esc(exam.short)}: ${m.questions} questions, ${m.minutes} min, pass ${m.passMark}%</h2>
+      <h2>${esc(exam.short)}: ${m.questions} questions, ${m.minutes} min, ${m.official === false ? 'aim for' : 'pass'} ${m.passMark}%</h2>
+      ${m.official === false ? '<p class="small muted">Google doesn’t publish the pass mark, so 70% is a target, not the real line.</p>' : ''}
       ${state.questions.length >= 10
         ? `<p>You have ${state.questions.length} question${state.questions.length === 1 ? '' : 's'}. A mock takes ${n}${n < m.questions ? ` (all you have, ${minutes} min)` : ''}, spread over the sections like the syllabus.</p>
            <div class="buttons"><button class="btn btn-primary" data-action="start">Start mock exam</button></div>`

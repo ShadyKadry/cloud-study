@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.1 (2026-12-20)
+
+- Mock exam on phones: normal-sized answer buttons, and the timer bar stays visible below the top bar.
+- ACE says "aim for 70%": Google doesn't publish a pass mark.
+- Demo (`?demo`) has 12 made-up questions so you can try a mock exam.
+- README covers the Exam tab.
+
 ## 1.4.0 (2026-12-20)
 
 - Mock exams from your own questions (new Exam tab): write multiple-choice questions per topic or import them as JSON, then take a timed mock spread over the syllabus sections (ITIL 5: 40 questions, 60 min, pass 65%; ACE: 50, 120 min, 70%). The score goes into Progress, and wrong answers mark their topic Shaky with a review by tomorrow. No official questions included.
