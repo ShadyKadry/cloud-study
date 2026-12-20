@@ -56,7 +56,7 @@ export function render(root, ctx) {
       <p class="small">Everything is saved in this browser. With sync on (above), a copy also goes to your encrypted sync gist and from there to your home server's nightly backup.</p>
       <div class="buttons">
         <button class="btn" data-action="export">Export backup</button>
-        <label class="btn">Import backup<input type="file" accept="application/json,.json" data-import hidden></label>
+        <label class="btn">Import backup<input type="file" data-import hidden></label>
         <button class="btn" data-action="reset-topics">Reset topics to the default list</button>
         <button class="btn btn-danger" data-action="reset">Delete everything</button>
       </div>

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.2 (2026-12-20)
+- Import backup: the file picker no longer greys out files on Android phones, which often save them without a file type. Files the app can't read are still rejected with a message.
+
 ## 1.4.1 (2026-12-20)
 
 - Mock exam on phones: normal-sized answer buttons, and the timer bar stays visible below the top bar.
