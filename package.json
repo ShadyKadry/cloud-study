@@ -1,6 +1,6 @@
 {
   "name": "cloud-study",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Study tracker for a Google Cloud certification: topics, spaced reviews on your days off, practice scores.",
   "private": true,
   "type": "module",
