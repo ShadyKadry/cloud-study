@@ -25,6 +25,8 @@ export function defaultState() {
     practice: [],               // { id, date, score (0-100), source }
     cards: {},                  // flashcard progress by card id: { box, due, seen, first }
     myCards: [],                // your own flashcards: { id, term, def }
+    questions: [],              // your own exam questions: { id, topicId, q, options, answer, explain }
+    mock: null,                 // the mock exam in progress: { ids, answers, startedAt, endsAt }
     updatedAt: 0,               // ms timestamp of the last change, for sync
     shelf: {},                  // the other exams' data, by exam id (see switchExam)
     studyLog: {},               // cards answered per day, for the daily goal and streak (see daily.js)
@@ -39,6 +41,7 @@ export function migrate(doc) {
   const base = defaultState();
   const merged = { ...base, ...doc, settings: { ...base.settings, ...doc.settings } };
   if (!merged.studyLog || typeof merged.studyLog !== 'object' || Array.isArray(merged.studyLog)) merged.studyLog = {};
+  if (!Array.isArray(merged.questions)) merged.questions = [];
   for (const key of ['topics', 'sessions', 'practice']) {
     if (!Array.isArray(merged[key])) throw new Error(`Backup field "${key}" is not a list.`);
   }

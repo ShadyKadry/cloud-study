@@ -65,7 +65,7 @@ export function render(root, ctx) {
 
     <section class="card">
       <h2>About</h2>
-      <p class="small">Exam Study v1.2. Topic lists: ACE follows the sections of Google's Associate Cloud Engineer exam guide
+      <p class="small">Exam Study v1.4. Topic lists: ACE follows the sections of Google's Associate Cloud Engineer exam guide
         (<a href="https://cloud.google.com/learn/certification/cloud-engineer">official guide</a>); ITIL 5 follows PeopleCert's ITIL Foundation (Version 5)
         syllabus v5.0 (February 2026), one topic per syllabus topic. Check the current versions and edit topics to match.
         Not affiliated with Google, PeopleCert or AXELOS. ITIL® is a registered trademark of PeopleCert. Made to go with <a href="https://shadykadry.github.io/shift-rhythm/">Shift Rhythm</a>.

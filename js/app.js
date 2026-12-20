@@ -11,8 +11,9 @@ import * as topics from './views/topics.js';
 import * as progress from './views/progress.js';
 import * as settings from './views/settings.js';
 import * as cards from './views/cards.js';
+import * as exam from './views/exam.js';
 
-const views = { plan, topics, cards, progress, settings };
+const views = { plan, topics, cards, exam, progress, settings };
 const SYNC_FILE = 'exam-study.json';
 // ?demo shows sample data and never saves, so your own data is untouched.
 const DEMO = new URLSearchParams(location.search).has('demo');
@@ -48,6 +49,11 @@ const ctx = {
     applyTheme();
     render();
     if (message) toast(message);
+  },
+  /** Saves without re-rendering (answers during a mock exam). */
+  save() {
+    persist(state);
+    scheduleSync();
   },
   replace(next, message) {
     for (const key of Object.keys(state)) delete state[key];

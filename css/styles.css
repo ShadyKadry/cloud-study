@@ -189,3 +189,13 @@ body.demo .demo-banner { display: block; }
 .celebrate-box.milestone { border-color: #ff9a3c; box-shadow: 0 0 40px rgb(255 154 60 / 0.35); }
 @keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .celebrate-box { animation: none; } }
+
+/* Mock exam */
+.card-good { border-color: var(--good, #4cc9a0); }
+.mock-bar { position: sticky; top: 0.5rem; z-index: 2; display: flex; align-items: center; gap: 0.75rem; justify-content: space-between; }
+.mock-bar strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.mock-list { list-style: none; padding: 0; margin: 0; }
+.mock-q { font-weight: 600; margin-top: 0; }
+.mock-opt { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.55rem 0.4rem; border-radius: 8px; cursor: pointer; }
+.mock-opt:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+.mock-opt input { margin-top: 0.2rem; }

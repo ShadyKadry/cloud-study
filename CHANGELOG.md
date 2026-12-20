@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0 (2026-12-20)
+
+- Mock exams from your own questions (new Exam tab): write multiple-choice questions per topic or import them as JSON, then take a timed mock spread over the syllabus sections (ITIL 5: 40 questions, 60 min, pass 65%; ACE: 50, 120 min, 70%). The score goes into Progress, and wrong answers mark their topic Shaky with a review by tomorrow. No official questions included.
+
 ## 1.3.0 (2026-12-19)
 - **Daily card goal** (default 15, in Settings) with a progress bar at the top of Cards.
 - **Study streak** with **freezes** (one per 7 days in a row, hold 2). Answering a card or logging a session counts. Kept when you switch exams.
