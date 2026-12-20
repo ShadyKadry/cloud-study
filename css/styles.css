@@ -192,10 +192,11 @@ body.demo .demo-banner { display: block; }
 
 /* Mock exam */
 .card-good { border-color: var(--good, #4cc9a0); }
-.mock-bar { position: sticky; top: 0.5rem; z-index: 2; display: flex; align-items: center; gap: 0.75rem; justify-content: space-between; }
+.mock-bar { position: sticky; top: 4rem; z-index: 2; display: flex; align-items: center; gap: 0.75rem; justify-content: space-between; }
 .mock-bar strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
 .mock-list { list-style: none; padding: 0; margin: 0; }
 .mock-q { font-weight: 600; margin-top: 0; }
 .mock-opt { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.55rem 0.4rem; border-radius: 8px; cursor: pointer; }
 .mock-opt:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
-.mock-opt input { margin-top: 0.2rem; }
+.mock-opt { text-align: left; }
+.mock-opt input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; min-height: 0; margin: 0.15rem 0 0; padding: 0; accent-color: var(--accent); }

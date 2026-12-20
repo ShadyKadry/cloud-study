@@ -23,6 +23,7 @@ Edit, add or delete topics to match the current guide. Not affiliated with Googl
 | **Plan** | Days to the exam, days off before it, and how many hours each day off needs to reach your target. Topics due for review today, a few new topics to start, a form to log study time, and the next 14 days with your shifts and reviews due on each. |
 | **Topics** | Every topic by exam section, with how well you know it (Lost / Shaky / OK / Solid), when it's next due, and progress per section. |
 | **Cards** | Flashcards: the ITIL 5 key terms (plain-words definitions written for this app, 88 cards) plus any you add yourself. Show the answer, then *Got it* or *Not yet*. Simple Leitner boxes (1, 3, 7, 14, 30 days), due dates moved to your days off, up to 10 new cards a day. |
+| **Exam** | Mock exams from your own multiple-choice questions: write them per topic or import a JSON list, then take a timed mock spread over the sections like the syllabus (ITIL 5: 40 questions, 60 minutes, pass mark 65%; ACE: 50 questions, 120 minutes, aiming for 70%). Answers are saved as you go, the score goes into Progress, and topics you got wrong turn Shaky with a review by tomorrow. No official questions are included: they're copyrighted. |
 | **Progress** | Hours per week, time per section, practice test scores, and a plain "ready to book?" check. |
 | **Settings** | Which exam, exam name and date, target hours, using your roster, sync status, theme, backup and restore. |
 
@@ -75,7 +76,7 @@ npm run icons  # regenerate the PNG icons
 
 ## How it's built
 
-Plain HTML, CSS and JavaScript modules. `js/study.js` holds all the logic (pure functions, tested in `tests/`). Each screen is a module in `js/views/`. The service worker is network-first, so the app updates whenever you're online and still opens offline. GitHub Actions runs the tests and deploys to GitHub Pages on every push to `main`.
+Plain HTML, CSS and JavaScript modules. `js/study.js` holds the study logic and `js/exam.js` the mock exams (pure functions, tested in `tests/`). Each screen is a module in `js/views/`. The service worker is network-first, so the app updates whenever you're online and still opens offline. GitHub Actions runs the tests and deploys to GitHub Pages on every push to `main`.
 
 ## License
 

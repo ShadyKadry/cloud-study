@@ -5,7 +5,7 @@ import { addDays } from './dates.js';
 
 /** Mock exam format per exam: questions, minutes, pass mark (%). */
 export const MOCK = {
-  ace: { questions: 50, minutes: 120, passMark: 70 },
+  ace: { questions: 50, minutes: 120, passMark: 70, official: false }, // Google doesn't publish a pass mark: 70% is a target
   itil5: { questions: 40, minutes: 60, passMark: 65 },
 };
 export const mockOf = (settings) => MOCK[settings?.examId] ?? MOCK.ace;
