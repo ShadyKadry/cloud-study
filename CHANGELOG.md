@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.3 (2026-12-23)
+- Fix: when a second device joins sync, the synced copy now always wins the first time. Before, a nearly empty device with a recent change could overwrite the real data. A copy of what the device had is kept in the browser.
+
 ## 1.4.2 (2026-12-20)
 - Import backup: the file picker no longer greys out files on Android phones, which often save them without a file type. Files the app can't read are still rejected with a message.
 
