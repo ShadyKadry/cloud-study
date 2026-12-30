@@ -12,14 +12,14 @@
   :root:not([data-theme='dark']) {
     --bg: #f5f5fa; --surface: #fff; --surface-2: #eef0f7; --border: #dcdfea;
     --text: #1b1d2b; --muted: #636780; --accent: #1f6fb8; --accent-ink: #fff;
-    --ok: #128a66; --warn: #b7791f; --danger: #c53b4a; --shadow: 0 1px 3px rgb(20 20 60 / 0.08);
+    --ok: #0b6b4e; --warn: #825000; --danger: #b02a3a; --shadow: 0 1px 3px rgb(20 20 60 / 0.08);
     color-scheme: light;
   }
 }
 :root[data-theme='light'] {
   --bg: #f5f5fa; --surface: #fff; --surface-2: #eef0f7; --border: #dcdfea;
   --text: #1b1d2b; --muted: #636780; --accent: #1f6fb8; --accent-ink: #fff;
-  --ok: #128a66; --warn: #b7791f; --danger: #c53b4a; --shadow: 0 1px 3px rgb(20 20 60 / 0.08);
+  --ok: #0b6b4e; --warn: #825000; --danger: #b02a3a; --shadow: 0 1px 3px rgb(20 20 60 / 0.08);
   color-scheme: light;
 }
 
@@ -204,3 +204,12 @@ body.demo .demo-banner { display: block; }
 /* Sync has stopped working (js/sync-alert.js) */
 .sync-alert { max-width: 828px; margin: 0.75rem auto 0; padding: 0.7rem 1rem; border: 1px solid var(--warn); border-radius: 12px; background: var(--surface); font-size: 0.9rem; }
 @media (max-width: 860px) { .sync-alert { margin-inline: 1rem; } }
+
+/* Fingers need bigger targets than a mouse pointer: 44px on touch screens. */
+@media (pointer: coarse) {
+  button, select, summary, .btn, .btn-small, .icon-btn, .check, .chip, .brush, .tag-chip:not(.static),
+  input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='file']), textarea { min-height: 44px; }
+  .check { display: flex; align-items: center; }
+  .icon-btn, .btn-small { min-width: 44px; }
+  summary { padding-block: 0.65rem; }
+}
