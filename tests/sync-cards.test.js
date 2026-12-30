@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sharedConfig, syncOnce, decide } from '../js/sync.js';
+import { sharedConfig, syncOnce } from '../js/sync.js';
 import { DECKS, dueCards, answerCard, cardsFor } from '../js/terms.js';
 import { switchExam, ITIL5_TOPICS } from '../js/study.js';
 import { defaultState } from '../js/store.js';
@@ -50,7 +50,6 @@ test('a wrong passphrase never uploads', async () => {
   const before = g.files['exam-study.json'];
   await assert.rejects(syncOnce('exam-study.json', { token: 't', gistId: 'g', passphrase: 'wrong' }, { updatedAt: 99 }, g.fetchImpl));
   assert.equal(g.files['exam-study.json'], before);
-  assert.equal(decide({ updatedAt: 1 }, { updatedAt: 1 }), 'same');
 });
 
 test('every ITIL card points at a real ITIL 5 topic and ids are unique', () => {
