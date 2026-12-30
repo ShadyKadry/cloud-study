@@ -86,7 +86,7 @@ export function render(root, ctx) {
       const id = e.target.dataset?.answer;
       if (!id) return;
       state.mock.answers[id] = Number(e.target.value);
-      state.updatedAt = Date.now();
+      state.updatedAt = Math.max(Date.now(), (state.updatedAt || 0) + 1);
       ctx.save();
       const n = Object.keys(state.mock.answers).length;
       const count = root.querySelector('.mock-bar .muted');
